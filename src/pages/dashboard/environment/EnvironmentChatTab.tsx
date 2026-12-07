@@ -42,7 +42,7 @@ const EnvironmentChatTab = ({ environmentId, environmentName, initialMemberId }:
   useEffect(() => {
     const token: string | undefined = (() => {
       try {
-        return getSessionToken();
+        return getSessionToken() ?? undefined;
       } catch {
         return undefined;
       }
@@ -66,7 +66,7 @@ const EnvironmentChatTab = ({ environmentId, environmentName, initialMemberId }:
 
     const token: string | undefined = (() => {
       try {
-        return getSessionToken();
+        return getSessionToken() ?? undefined;
       } catch {
         return undefined;
       }

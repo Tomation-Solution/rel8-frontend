@@ -1,0 +1,27 @@
+{
+  "key": "hamzat",
+  "tenant": "hamzat",
+  "standalone": true,
+  "name": "Hamzat Rel8",
+  "tagline": "Content TBD — replace before launch",
+  "logo": "/logo.png",
+  "authImage": "/auth.jpg",
+  "homeImage": "/home.jpg",
+  "secondary": "#C4A35A",
+  "palette": {
+    "50": "#F2F7F4",
+    "100": "#E0EDE5",
+    "200": "#C2D9CB",
+    "300": "#97BDAA",
+    "400": "#6A9B80",
+    "500": "#4A7D62",
+    "600": "#38634C",
+    "700": "#2E4F3D",
+    "800": "#274033",
+    "900": "#21362B"
+  },
+  "labels": {
+    "environment": "Group/Environment",
+    "environments": "Groups/Environments"
+  }
+}

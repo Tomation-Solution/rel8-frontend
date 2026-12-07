@@ -98,9 +98,10 @@ export const FetchName = (user: any) => {
 };
 
 export const FetchNameByMemberInfo = (member_info: MemberType["member_info"]): string => {
-  const name: any = member_info.find(d => {
-    return d.name.toLocaleLowerCase() == "name" || d.name.toLocaleLowerCase() == "first" || d.name.toLocaleLowerCase() == "first name" || d.name.toLocaleLowerCase() == "surname";
-  })["value"];
+  const name = member_info?.find(d => {
+    const label = d.name.toLocaleLowerCase();
+    return label == "name" || label == "first" || label == "first name" || label == "surname";
+  })?.value;
   if (typeof name === "string") {
     return name;
   }
@@ -108,9 +109,7 @@ export const FetchNameByMemberInfo = (member_info: MemberType["member_info"]): s
 };
 
 export const FetchMembershipNo = (member: MemberType): string => {
-  const name: any = member.member_info.find(d => {
-    return d.name == "MEMBERSHIP_NO";
-  })["value"];
+  const name = member.member_info?.find(d => d.name == "MEMBERSHIP_NO")?.value;
 
   if (typeof name === "string") {
     return name;

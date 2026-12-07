@@ -6,6 +6,7 @@ import { HiOutlineIdentification } from "react-icons/hi2";
 
 import { trackApplication, type ReviewStatus } from "../../api/applications/applications-api";
 import { Button, Card, EmptyState, PageHeader, StatusPill } from "../../components/ui";
+import ApplicantFeePanel from "../../components/payments/ApplicantFeePanel";
 import CircleLoader from "../../components/loaders/CircleLoader";
 import { formatDate } from "../../utils/dates";
 import { getTrackedApplication, saveTrackedApplication } from "./trackedApplication";
@@ -115,6 +116,10 @@ const ApplicationStatusPage = () => {
               {orgName} has accepted your application. Check <span className="font-medium">{application.applicantEmail}</span> for a link to set your password — that is how you get into the member portal.
             </p>
           </div>
+        )}
+
+        {application.reviewStatus === "approved" && (
+          <ApplicantFeePanel code={stored.code} email={stored.email} />
         )}
 
         {application.reviewStatus === "needs_revision" && (

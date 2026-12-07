@@ -10,7 +10,7 @@ Coding practices mirror the E-MetricSuite / Rhoblo standard set, adapted to this
 
 ## Package manager
 
-- Prefer **yarn** (this repo has `yarn.lock`). Do not introduce a second lockfile
+- Always use **yarn** (this repo has `yarn.lock`) — never npm/pnpm here. Do not commit `package-lock.json`
 
 ## Code style
 

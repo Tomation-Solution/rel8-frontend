@@ -16,7 +16,8 @@ jobs:
     # Steps represent a sequence of tasks that will be executed as part of the job
     steps:       
     - name: Deploy using ssh
-      uses: appleboy/ssh-action@master
+      # pin commit (v1.2.5) — some action resolvers fail on floating tags
+      uses: appleboy/ssh-action@0ff4204d59e8e51228ff73bce53f80d53301dee2
       with:
         host: ${{ secrets.HOST }}
         username: ${{ secrets.USER }}
