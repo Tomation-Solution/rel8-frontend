@@ -1,5 +1,5 @@
 ---
-description: Use shared Button isLoading for async actions
+description: Use shared Button built-in loading props for async actions
 alwaysApply: true
 ---
 

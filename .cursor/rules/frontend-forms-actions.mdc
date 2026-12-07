@@ -1,5 +1,5 @@
 ---
-description: Form fields use RHF+yup+api; button-only uses useMutation
+description: Form fields use RHF+yup+Field; button-only uses useMutation
 alwaysApply: true
 ---
 
@@ -7,15 +7,15 @@ alwaysApply: true
 
 ## Form fields present
 
-Use **react-hook-form** + **yup** (this app’s resolver stack) + shared `Field` / form UI + `src/api/` in `onSubmit`.
+Use **react-hook-form** + **yup** (this app’s current resolver stack) + shared `Field` / form UI + `src/api/` in `onSubmit`.
 
 - Never plain `useState` for new form field state
 - Do **not** wrap submit in react-query `useMutation`
-- Do not introduce zod here unless migrating the whole form stack with explicit approval
+- Prefer **zod** once the portal zod migration lands; until then do not introduce zod on a single form unless that migration PR is open
 
 ## Button click only (no form fields)
 
-Use react-query v3 **`useMutation`** + API module.
+Use react-query **`useMutation`** + API module.
 
 - Do **not** introduce react-hook-form
 
@@ -29,3 +29,4 @@ Never combine `useMutation` and react-hook-form in the same interaction. Choose 
 - Prefer backend `message` for toasts — see `clear-error-messages.mdc`
 - Use shared `Button` `isLoading` — no hand-rolled spinner/label swaps
 - Immediate feedback, long-task progress, success confirm — see `frontend-perceived-performance.mdc`
+- Required fields first; optional/advanced in Advanced — see `frontend-form-field-layout.mdc`

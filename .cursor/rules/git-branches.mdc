@@ -5,6 +5,8 @@ alwaysApply: true
 
 # Git branches
 
-- Implementation work uses a dedicated branch: `feat/`, `fix/`, or `bug/` (never commit feature work straight to `main` or `staging`)
+- Long-lived branches: `development` (integration), `staging`, `main` (production)
+- Implementation work uses a dedicated branch: `feat/`, `fix/`, or `bug/` (never commit feature work straight to `main`, `staging`, or `development`)
+- Open PRs into `development` first; promote `development` → `staging` → `main`
 - After a PR merges successfully, delete the local and remote branch **only after explicit user approval**
 - Do not force-push or auto-delete branches without that approval
