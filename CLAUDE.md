@@ -36,13 +36,13 @@ Sibling repos, each with its own CLAUDE.md:
 ## Commands
 
 ```bash
-npm run dev      # vite --port 4000
-npm run build    # tsc && vite build   <- the correctness gate
-npm run lint     # eslint, --max-warnings 0
-npm run preview
+yarn dev      # vite --port 4000
+yarn build    # tsc && vite build   <- the correctness gate
+yarn lint     # eslint, --max-warnings 0
+yarn preview
 ```
 
-No tests. `npx tsc --noEmit` is the fast check; `npm run build` is the real one.
+No tests. `yarn tsc --noEmit` (or `npx tsc --noEmit`) is the fast check; `yarn build` is the real one. Use **yarn** only (`yarn.lock`).
 
 ## Stack
 
@@ -362,9 +362,12 @@ Legend: `[ ]` open · `[x]` done. IDs shared with the sibling repos (`MP-*` = po
   of forcing a 340px card through a ~295px column; tab strips bleed to the screen edge with
   the scrollbar hidden; filter selects go full width when the search bar stacks.
 
-- [ ] **MP-10 · There is no application-fee payment UI on the public website.**
-  An applicant cannot pay a fee themselves — only events have a public payment path. Carried
-  over from the admin repo's `FE-17`.
+- [x] **MP-10 · Application-fee payment UI.**
+  **RESOLVED (2026-11-22):** Fee is owed only after approval (member with `applicationId`).
+  Signed-in members use `ApplicationFeeGate` on home. Approved applicants **without a
+  session** pay from `/application` via `ApplicantFeePanel` →
+  `POST /api/public/applications/fee-status|fee-payment` (code + email). Website `/join`
+  discloses the fee amount; checkout is on the portal track flow (and gate after sign-in).
 
 - [x] **X-1 / X-7 (portal side) · Migrate onto the unified payment layer.**
   **RESOLVED (2026-08-18):** `paystack-api.ts` rewritten; new

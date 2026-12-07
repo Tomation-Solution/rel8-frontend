@@ -16,17 +16,13 @@
 
     "baseUrl": ".",
     "paths": { "@client": ["./src/clients/rel8/index.ts"] },
-    /* Disable all type checking */
-    "strict": false,
+
+    "strict": true,
+    "noImplicitAny": false,
     "noUnusedLocals": false,
     "noUnusedParameters": false,
     "noFallthroughCasesInSwitch": false,
-    "noImplicitAny": false,
-    "strictNullChecks": false,
-    "allowJs": true,
-    "noImplicitThis": false,
-    "noImplicitReturns": false,
-    "noUncheckedIndexedAccess": false
+    "allowJs": true
   },
   "include": ["src"],
   "references": [{ "path": "./tsconfig.node.json" }]

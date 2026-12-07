@@ -46,7 +46,7 @@ const AuthSplitLayout = ({ title, subtitle, children, showRule = true }: Props) 
         <div className="w-full max-w-md">
           <div className="flex justify-center mb-6">
             {organization?.logo || client.logo ? (
-              <img src={organization?.logo || client.logo} alt={organization?.name ?? ""} className="w-24 h-24 rounded-full object-contain bg-org-tint/60 p-3" />
+              <img src={(organization?.logo || client.logo) ?? undefined} alt={organization?.name ?? ""} className="w-24 h-24 rounded-full object-contain bg-org-tint/60 p-3" />
             ) : (
               <span className="w-24 h-24 rounded-full bg-org-tint grid place-items-center">
                 <HiOutlineCalendarDays className="w-10 h-10 text-org-primary" />

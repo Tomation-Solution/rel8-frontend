@@ -140,7 +140,7 @@ export const EnvironmentPanel = ({ environmentId, environmentName, onBack }: Env
   useEffect(() => {
     const token: string | undefined = (() => {
       try {
-        return getSessionToken();
+        return getSessionToken() ?? undefined;
       } catch {
         return undefined;
       }
@@ -292,7 +292,7 @@ export const PrivatePanel = ({ member, onBack }: PrivatePanelProps) => {
 
     const token: string | undefined = (() => {
       try {
-        return getSessionToken();
+        return getSessionToken() ?? undefined;
       } catch {
         return undefined;
       }
