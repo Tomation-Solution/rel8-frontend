@@ -1,5 +1,5 @@
 ---
-description: Separation of concerns — api stays in src/api, pages compose UI
+description: Separation of concerns — api/hooks stay out of large page files
 alwaysApply: true
 ---
 
