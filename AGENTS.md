@@ -6,6 +6,7 @@ Coding practices mirror the E-MetricSuite / Rhoblo standard set, adapted to this
 
 - Before updating or writing any code to a file, first confirm with the user: (1) what will be done, (2) the exact files to be changed, (3) how critical the change is, and (4) how it affects existing code
 - Do not begin editing files until the user confirms the plan
+- Implementation uses **test-driven development** (red → green → refactor) — see Testing below
 - Before building any screen, check the backend (`Rel8-Backend-Nordjs-2025`) and admin (`Rel8-Admin-Version-2`) — this app still calls some renamed/deleted routes
 
 ## Package manager
@@ -85,11 +86,22 @@ Coding practices mirror the E-MetricSuite / Rhoblo standard set, adapted to this
 - Every new or revamped screen must work on phone and tablet — see `.cursor/rules/frontend-mobile-responsive.mdc`
 - No horizontal page scroll; touch targets ≥ 44px for icon controls; verify at ~375px and ~768px
 
-## Testing
+## Testing — test-driven development (mandatory)
 
-- No suite wired yet; when adding tests use **Vitest**, mock the API, never hit the real backend
-- Cover happy path, loading/error states, and mutation flow
+Work follows **TDD**. Do not build pages/hooks first and “add tests later.”
+
+1. **Red** — write a failing Vitest test for the intended behavior
+2. **Green** — implement the minimum code to pass
+3. **Refactor** — clean up while tests stay green; keep files ≤ 350 lines
+
+### Rules
+
+- Write tests **before or with** the change — never leave them to a backlog or a follow-up PR for the same feature
+- Prefer **Vitest**, mock the API — never hit the real backend in tests
+- Every new feature, mutation, or screen needs coverage of: (1) happy path, (2) loading/error states, (3) mutation flow
 - Keep test files under 350 lines
+- Never mark work complete on `yarn build` alone
+- See `.cursor/rules/testing.mdc`
 
 ## Git
 
