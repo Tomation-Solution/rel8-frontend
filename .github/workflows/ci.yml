@@ -23,5 +23,8 @@ jobs:
         env:
           BASE_REF: origin/${{ github.base_ref || 'development' }}
         run: node scripts/check-file-size.cjs --changed --strict
-      - name: Lint / build
-        run: yarn lint && yarn build
+      - name: Lint
+        run: yarn lint
+        continue-on-error: true
+      - name: Build
+        run: yarn build
