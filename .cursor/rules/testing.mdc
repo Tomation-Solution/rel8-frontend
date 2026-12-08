@@ -1,0 +1,23 @@
+---
+description: Test-driven development — red/green/refactor for portal work
+alwaysApply: true
+---
+
+# Testing — TDD (mandatory)
+
+Do not implement first and bolt tests on afterward. Follow **red → green → refactor**.
+
+## TDD cycle
+
+1. **Red** — add a failing Vitest test that asserts the intended behavior
+2. **Green** — implement the minimum code that makes the test pass
+3. **Refactor** — improve structure without changing behavior; keep tests green
+
+## Rules
+
+- Write tests **before or with** the change — never defer to a backlog or a later PR for the same feature
+- Prefer tests beside source or under `__tests__/`
+- Keep test files under 350 lines
+- Cover happy path, loading/error states, and mutation flow
+- Mock the API — never hit the real backend in tests
+- Never mark work complete on `yarn build` alone
